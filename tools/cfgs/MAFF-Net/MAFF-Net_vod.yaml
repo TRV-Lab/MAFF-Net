@@ -53,7 +53,7 @@ MODEL:
         NUM_BEV_FEATURES: 64
 
     IMAGE_BACKBONE:
-        NAME: CQCA_cfa
+        NAME: GridDensityBEV
         DBSCAN_MAP_W: 320
         DBSCAN_MAP_H: 320
         POINTX: 51.1
@@ -241,7 +241,8 @@ MODEL:
 
 
 OPTIMIZATION:
-    BATCH_SIZE_PER_GPU: 4
+    BATCH_SIZE_PER_GPU: 1
+    ACCUMULATION_STEPS: 4
     NUM_EPOCHS: 60
 
     OPTIMIZER: adam_onecycle
